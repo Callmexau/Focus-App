@@ -20,20 +20,40 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ```text
 artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
+├── artifacts/
+│   ├── api-server/         # Express API server (tasks, events, stats routes)
+│   └── focus/              # React + Vite frontend — Focus app (French UI)
+├── lib/
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
 │   ├── api-zod/            # Generated Zod schemas from OpenAPI
 │   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+│       └── src/schema/
+│           ├── tasks.ts    # Tasks table (title, status, priority, quadrant, progress...)
+│           └── events.ts   # Calendar events table
+├── scripts/
+├── pnpm-workspace.yaml
+├── tsconfig.base.json
+├── tsconfig.json
+└── package.json
 ```
+
+## Focus App
+
+A French-language task management web app featuring:
+- **Tableau de bord**: Dashboard with stats, recent tasks, Eisenhower matrix preview
+- **Tâches**: Full task CRUD with priority, status, progress, reminders
+- **Matrice d'Eisenhower**: Drag-and-drop 2x2 quadrant matrix
+- **Calendrier**: Daily/weekly/monthly calendar views
+- **Rapports**: Charts and productivity statistics
+
+Color palette: Primary #2C3E50 (navy), Accent #E67E22 (orange), Background #F8F9FA
+Typography: Montserrat Bold (titles), Inter Regular (body)
+
+### API Routes (all under /api)
+- `GET/POST /tasks`, `GET/PUT/DELETE /tasks/:id`
+- `GET/POST /events`, `PUT/DELETE /events/:id`
+- `GET /stats`
 
 ## TypeScript & Composite Projects
 

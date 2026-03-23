@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Focus"
+version = "1.0.0"
+id = "artifacts/focus"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19602
+
+[services.development]
+run = "pnpm --filter @workspace/focus run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/focus", "run", "build" ]
+publicDir = "artifacts/focus/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19602"
+BASE_PATH = "/"

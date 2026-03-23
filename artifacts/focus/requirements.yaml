@@ -1,0 +1,17 @@
+packages:
+  "recharts": "For rendering beautiful charts in the reports page"
+  "@dnd-kit/core": "For drag and drop functionality in the Eisenhower Matrix"
+  "@dnd-kit/sortable": "For sortable drag and drop lists in the matrix"
+  "@dnd-kit/utilities": "Utilities for dnd-kit"
+  "date-fns": "For date formatting and calendar grid generation"
+  "date-fns/locale": "For French locale in dates"
+  "@hookform/resolvers": "For zod integration with react-hook-form"
+  "clsx": "For classname merging"
+  "tailwind-merge": "For classname merging"
+
+images: []
+
+notes:
+  - Using generated react-query hooks from @workspace/api-client-react
+  - French language UI as requested
+  - Custom calendar implementation using date-fns
