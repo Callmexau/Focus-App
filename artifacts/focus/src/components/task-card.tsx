@@ -1,7 +1,7 @@
 import { Task, TaskPriority, TaskStatus, useDeleteTask, getGetTasksQueryKey } from "@workspace/api-client-react";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
-import { Calendar, Clock, Edit2, Trash2, AlertCircle, CheckCircle2, MoreVertical } from "lucide-react";
+import { Calendar, Clock, Edit2, Trash2, AlertCircle, CheckCircle2, MoreVertical, LayoutGrid } from "lucide-react";
 import { cn, getQuadrantLabel, getPriorityLabel, getStatusLabel } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -110,7 +110,7 @@ export function TaskCard({ task, onEdit, className, isCompact = false }: TaskCar
 
       <div className="mt-auto pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground border-t border-border/50">
         <div className="flex items-center space-x-1 font-medium">
-          <Grid className="w-3.5 h-3.5" />
+          <LayoutGrid className="w-3.5 h-3.5" />
           <span>{getQuadrantLabel(task.quadrant)}</span>
         </div>
         

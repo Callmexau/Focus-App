@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { 
   Home, 
   CheckSquare, 
-  Grid, 
+  LayoutGrid, 
   Calendar, 
   BarChart2, 
   Menu,
@@ -22,7 +22,7 @@ interface LayoutProps {
 const navItems = [
   { href: "/", label: "Tableau de bord", icon: Home },
   { href: "/taches", label: "Tâches", icon: CheckSquare },
-  { href: "/matrice", label: "Matrice d'Eisenhower", icon: Grid },
+  { href: "/matrice", label: "Matrice d'Eisenhower", icon: LayoutGrid },
   { href: "/calendrier", label: "Calendrier", icon: Calendar },
   { href: "/rapports", label: "Rapports", icon: BarChart2 },
 ];
