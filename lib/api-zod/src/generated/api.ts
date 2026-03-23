@@ -57,6 +57,34 @@ export const LogoutBrowserSessionHeader = zod.object({
 });
 
 /**
+ * @summary Get the current user's profile
+ */
+export const GetCurrentUserResponse = zod.object({
+  id: zod.string(),
+  email: zod.string().email().nullable(),
+  firstName: zod.string().nullable(),
+  lastName: zod.string().nullable(),
+  profileImageUrl: zod.string().nullable(),
+});
+
+/**
+ * @summary Update the current user's profile
+ */
+export const UpdateCurrentUserBody = zod.object({
+  email: zod.string().email().optional(),
+  firstName: zod.string().optional(),
+  lastName: zod.string().optional(),
+});
+
+export const UpdateCurrentUserResponse = zod.object({
+  id: zod.string(),
+  email: zod.string().email().nullable(),
+  firstName: zod.string().nullable(),
+  lastName: zod.string().nullable(),
+  profileImageUrl: zod.string().nullable(),
+});
+
+/**
  * @summary Health check
  */
 export const HealthCheckResponse = zod.object({

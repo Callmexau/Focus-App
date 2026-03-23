@@ -3,12 +3,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@workspace/replit-auth-web";
+import { ThemeProvider } from "@/contexts/theme-context";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import TasksPage from "@/pages/tasks";
 import MatrixPage from "@/pages/matrix";
 import CalendarPage from "@/pages/calendar";
 import ReportsPage from "@/pages/reports";
+import ProfilePage from "@/pages/profile";
 import LoginPage from "@/pages/login";
 
 const queryClient = new QueryClient();
@@ -21,6 +23,7 @@ function Router() {
       <Route path="/matrice" component={MatrixPage} />
       <Route path="/calendrier" component={CalendarPage} />
       <Route path="/rapports" component={ReportsPage} />
+      <Route path="/profil" component={ProfilePage} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -55,12 +58,14 @@ function AuthGate() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <AuthGate />
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <AuthGate />
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 

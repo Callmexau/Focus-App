@@ -11,6 +11,8 @@ tags:
     description: Health operations
   - name: Auth
     description: Browser and mobile authentication endpoints.
+  - name: users
+    description: User profile management
   - name: tasks
     description: Task management
   - name: events
@@ -83,6 +85,41 @@ paths:
       responses:
         '302':
           description: Redirect to the OIDC provider logout URL.
+  /users/me:
+    get:
+      tags: [users]
+      operationId: getCurrentUser
+      summary: Get the current user's profile
+      responses:
+        '200':
+          description: Current user profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUser'
+        '401':
+          description: Not authenticated.
+    put:
+      tags: [users]
+      operationId: updateCurrentUser
+      summary: Update the current user's profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCurrentUserBody'
+      responses:
+        '200':
+          description: Updated user profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUser'
+        '400':
+          description: Validation error.
+        '401':
+          description: Not authenticated.
   /healthz:
     get:
       operationId: healthCheck
@@ -337,6 +374,16 @@ components:
           oneOf:
             - $ref: '#/components/schemas/AuthUser'
             - type: 'null'
+    UpdateCurrentUserBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        firstName:
+          type: string
+        lastName:
+          type: string
     HealthStatus:
       type: object
       properties:

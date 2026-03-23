@@ -46,14 +46,21 @@ A French-language task management web app featuring:
 - **Matrice d'Eisenhower**: Drag-and-drop 2x2 quadrant matrix
 - **Calendrier**: Daily/weekly/monthly calendar views
 - **Rapports**: Charts and productivity statistics
+- **Mon Profil**: User profile page with editable name and email
+- **Authentication**: Full Replit Auth OIDC integration (login/logout via sidebar)
+- **Dark mode**: User-selectable theme toggle (persisted in localStorage)
 
 Color palette: Primary #2C3E50 (navy), Accent #E67E22 (orange), Background #F8F9FA
 Typography: Montserrat Bold (titles), Inter Regular (body)
+
+Theme: `ThemeProvider` in `src/contexts/theme-context.tsx` toggles `.dark` class on `<html>`.
 
 ### API Routes (all under /api)
 - `GET/POST /tasks`, `GET/PUT/DELETE /tasks/:id`
 - `GET/POST /events`, `PUT/DELETE /events/:id`
 - `GET /stats`
+- `GET /users/me`, `PUT /users/me` — profile read/update
+- `GET /auth/user`, `GET /login`, `GET /callback`, `GET /logout` — auth flow
 
 ## TypeScript & Composite Projects
 

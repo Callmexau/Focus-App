@@ -30,6 +30,7 @@ export * from "./task";
 export * from "./taskPriority";
 export * from "./taskQuadrant";
 export * from "./taskStatus";
+export * from "./updateCurrentUserBody";
 export * from "./updateTask";
 export * from "./updateTaskPriority";
 export * from "./updateTaskStatus";

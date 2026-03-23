@@ -21,6 +21,12 @@ export interface AuthUserEnvelope {
   user: AuthUser | null;
 }
 
+export interface UpdateCurrentUserBody {
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

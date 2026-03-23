@@ -7,9 +7,13 @@ import {
   Calendar, 
   BarChart2, 
   Menu,
-  LogOut
+  LogOut,
+  Sun,
+  Moon,
+  UserCircle
 } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
+import { useTheme } from "@/contexts/theme-context";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -31,6 +35,7 @@ const navItems = [
 export function Layout({ children, title, actions }: LayoutProps) {
   const [location] = useLocation();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const initials = [user?.firstName, user?.lastName]
     .filter(Boolean)
@@ -41,6 +46,7 @@ export function Layout({ children, title, actions }: LayoutProps) {
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
+      {/* Logo */}
       <div className="p-6 flex items-center space-x-3 border-b border-sidebar-border">
         <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-accent-foreground font-bold text-xl shadow-lg shadow-accent/20">
           F
@@ -48,7 +54,8 @@ export function Layout({ children, title, actions }: LayoutProps) {
         <span className="font-display font-bold text-2xl tracking-tight">Focus</span>
       </div>
       
-      <div className="flex-1 py-6 px-3 space-y-1">
+      {/* Nav links */}
+      <div className="flex-1 py-6 px-3 space-y-1 overflow-y-auto">
         <div className="px-3 mb-2 text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wider">
           Menu Principal
         </div>
@@ -73,16 +80,55 @@ export function Layout({ children, title, actions }: LayoutProps) {
             </Link>
           );
         })}
+
+        <div className="px-3 mt-5 mb-2 text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wider">
+          Compte
+        </div>
+        <Link
+          href="/profil"
+          className={cn(
+            "flex items-center space-x-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden",
+            location === "/profil"
+              ? "bg-accent text-accent-foreground font-medium shadow-md shadow-accent/20"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          )}
+        >
+          <UserCircle className={cn("w-5 h-5 transition-transform", location === "/profil" ? "scale-110" : "group-hover:scale-110")} />
+          <span>Mon Profil</span>
+          {location === "/profil" && (
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-white rounded-r-full" />
+          )}
+        </Link>
       </div>
       
-      {/* User info + logout at bottom of sidebar */}
+      {/* Bottom: theme toggle + user + logout */}
       <div className="p-4 border-t border-sidebar-border space-y-2">
+        {/* Dark mode toggle */}
+        <button
+          onClick={toggleTheme}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-200 text-sm"
+          aria-label="Changer le thème"
+        >
+          {theme === "dark" ? (
+            <>
+              <Sun className="w-4 h-4 flex-shrink-0 text-accent" />
+              <span>Mode clair</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-4 h-4 flex-shrink-0 text-accent" />
+              <span>Mode sombre</span>
+            </>
+          )}
+        </button>
+
+        {/* User info */}
         <div className="flex items-center gap-3 px-2 py-2">
           {user?.profileImageUrl ? (
             <img
               src={user.profileImageUrl}
               alt={displayName}
-              className="w-9 h-9 rounded-full object-cover border-2 border-sidebar-border"
+              className="w-9 h-9 rounded-full object-cover border-2 border-sidebar-border flex-shrink-0"
             />
           ) : (
             <div className="w-9 h-9 rounded-full bg-sidebar-accent flex items-center justify-center border-2 border-sidebar-border flex-shrink-0">
@@ -96,6 +142,8 @@ export function Layout({ children, title, actions }: LayoutProps) {
             )}
           </div>
         </div>
+
+        {/* Logout */}
         <button
           onClick={logout}
           className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-200 text-sm"
@@ -134,8 +182,22 @@ export function Layout({ children, title, actions }: LayoutProps) {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {actions}
+            {/* Theme toggle in header on mobile */}
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={toggleTheme}
+              className="md:hidden rounded-full"
+              aria-label="Changer le thème"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4 text-accent" />
+              ) : (
+                <Moon className="w-4 h-4 text-muted-foreground" />
+              )}
+            </Button>
           </div>
         </header>
 
