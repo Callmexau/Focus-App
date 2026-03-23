@@ -7,8 +7,9 @@ import {
   Calendar, 
   BarChart2, 
   Menu,
-  Bell
+  LogOut
 } from "lucide-react";
+import { useAuth } from "@workspace/replit-auth-web";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -29,6 +30,14 @@ const navItems = [
 
 export function Layout({ children, title, actions }: LayoutProps) {
   const [location] = useLocation();
+  const { user, logout } = useAuth();
+
+  const initials = [user?.firstName, user?.lastName]
+    .filter(Boolean)
+    .map((n) => n![0].toUpperCase())
+    .join("") || "?";
+
+  const displayName = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || "Utilisateur";
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-sidebar text-sidebar-foreground">
@@ -66,16 +75,34 @@ export function Layout({ children, title, actions }: LayoutProps) {
         })}
       </div>
       
-      <div className="p-6 border-t border-sidebar-border">
-        <div className="flex items-center space-x-3 px-3 py-2">
-          <div className="w-10 h-10 rounded-full bg-sidebar-accent flex items-center justify-center border-2 border-sidebar-border">
-            <span className="font-medium text-sm">JD</span>
-          </div>
-          <div>
-            <p className="text-sm font-medium">Jean Dupont</p>
-            <p className="text-xs text-sidebar-foreground/60">jean@example.com</p>
+      {/* User info + logout at bottom of sidebar */}
+      <div className="p-4 border-t border-sidebar-border space-y-2">
+        <div className="flex items-center gap-3 px-2 py-2">
+          {user?.profileImageUrl ? (
+            <img
+              src={user.profileImageUrl}
+              alt={displayName}
+              className="w-9 h-9 rounded-full object-cover border-2 border-sidebar-border"
+            />
+          ) : (
+            <div className="w-9 h-9 rounded-full bg-sidebar-accent flex items-center justify-center border-2 border-sidebar-border flex-shrink-0">
+              <span className="font-semibold text-sm">{initials}</span>
+            </div>
+          )}
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium truncate">{displayName}</p>
+            {user?.email && (
+              <p className="text-xs text-sidebar-foreground/50 truncate">{user.email}</p>
+            )}
           </div>
         </div>
+        <button
+          onClick={logout}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-200 text-sm"
+        >
+          <LogOut className="w-4 h-4 flex-shrink-0" />
+          <span>Se déconnecter</span>
+        </button>
       </div>
     </div>
   );
@@ -90,7 +117,7 @@ export function Layout({ children, title, actions }: LayoutProps) {
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-w-0">
         {/* Header */}
-        <header className="h-20 px-4 sm:px-8 border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between shadow-sm">
+        <header className="h-16 px-4 sm:px-8 border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between shadow-sm">
           <div className="flex items-center space-x-4">
             <Sheet>
               <SheetTrigger asChild>
@@ -102,22 +129,18 @@ export function Layout({ children, title, actions }: LayoutProps) {
                 <SidebarContent />
               </SheetContent>
             </Sheet>
-            <h1 className="text-2xl font-bold text-foreground font-display hidden sm:block">
+            <h1 className="text-xl font-bold text-foreground font-display hidden sm:block">
               {title}
             </h1>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-3">
             {actions}
-            <Button variant="outline" size="icon" className="rounded-full relative">
-              <Bell className="w-5 h-5 text-muted-foreground" />
-              <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-accent rounded-full border-2 border-background" />
-            </Button>
           </div>
         </header>
 
-        {/* Mobile Title (visible only on small screens) */}
-        <div className="sm:hidden px-4 pt-6 pb-2">
+        {/* Mobile Title */}
+        <div className="sm:hidden px-4 pt-5 pb-2">
           <h1 className="text-2xl font-bold text-foreground font-display">
             {title}
           </h1>
