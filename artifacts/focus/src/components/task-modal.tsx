@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Task, TaskPriority, TaskStatus, CreateTask, UpdateTask, useCreateTask, useUpdateTask, getGetTasksQueryKey } from "@workspace/api-client-react";
+import { Task, TaskPriority, TaskStatus, CreateTask, UpdateTask, useCreateTask, useUpdateTask, getGetTasksQueryKey, getGetStatsQueryKey } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
@@ -100,6 +100,7 @@ export function TaskModal({ open, onOpenChange, task }: TaskModalProps) {
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: getGetTasksQueryKey() });
+            queryClient.invalidateQueries({ queryKey: getGetStatsQueryKey() });
             toast({ title: "Tâche mise à jour" });
             onOpenChange(false);
           },
@@ -114,6 +115,7 @@ export function TaskModal({ open, onOpenChange, task }: TaskModalProps) {
         {
           onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: getGetTasksQueryKey() });
+            queryClient.invalidateQueries({ queryKey: getGetStatsQueryKey() });
             toast({ title: "Tâche créée" });
             onOpenChange(false);
           },

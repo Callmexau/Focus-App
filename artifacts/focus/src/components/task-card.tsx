@@ -1,4 +1,4 @@
-import { Task, TaskPriority, TaskStatus, useDeleteTask, useUpdateTask, getGetTasksQueryKey } from "@workspace/api-client-react";
+import { Task, TaskPriority, TaskStatus, useDeleteTask, useUpdateTask, getGetTasksQueryKey, getGetStatsQueryKey } from "@workspace/api-client-react";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import { Calendar, Edit2, Trash2, AlertCircle, Circle, CheckCircle2, LayoutGrid } from "lucide-react";
@@ -23,6 +23,7 @@ export function TaskCard({ task, onEdit, className, isCompact = false }: TaskCar
     mutation: {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetTasksQueryKey() });
+        queryClient.invalidateQueries({ queryKey: getGetStatsQueryKey() });
         toast({ title: "Tâche supprimée", description: "La tâche a été supprimée avec succès." });
       },
     },
@@ -32,6 +33,7 @@ export function TaskCard({ task, onEdit, className, isCompact = false }: TaskCar
     mutation: {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getGetTasksQueryKey() });
+        queryClient.invalidateQueries({ queryKey: getGetStatsQueryKey() });
       },
     },
   });
