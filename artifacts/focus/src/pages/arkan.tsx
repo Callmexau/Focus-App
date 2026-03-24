@@ -1,14 +1,14 @@
 import { Layout } from "@/components/layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { ArrowLeft, Globe, Smartphone, Monitor, Server, Code2, Lightbulb, Users } from "lucide-react";
+import { ArrowLeft, Globe, Smartphone, Monitor, Code2, Lightbulb, Users, MapPin } from "lucide-react";
 
 const services = [
   { icon: Globe, label: "Applications web", desc: "Développement d'applications web modernes, réactives et performantes." },
   { icon: Smartphone, label: "Applications mobiles", desc: "Conception d'applications iOS et Android natives ou cross-platform." },
-  { icon: Monitor, label: "Applications desktop", desc: "Création de logiciels desktop robustes pour Windows, macOS et Linux." },
-  { icon: Server, label: "Services web & API", desc: "Développement d'API, microservices et infrastructures backend scalables." },
+  { icon: Monitor, label: "Applications desktop", desc: "Création de logiciels desktop robustes pour Windows." },
   { icon: Globe, label: "Sites web", desc: "Création de sites vitrines, institutionnels et e-commerce sur mesure." },
+  { icon: Lightbulb, label: "Produits digitaux propres", desc: "Arkan conçoit et développe ses propres solutions digitales, comme Focus." },
   { icon: Code2, label: "Solutions digitales sur mesure", desc: "Tout projet numérique adapté aux besoins spécifiques de chaque client." },
 ];
 
@@ -36,6 +36,9 @@ export default function ArkanPage() {
           <div>
             <h2 className="font-display font-bold text-4xl text-foreground">Arkan.</h2>
             <p className="text-muted-foreground mt-2 text-lg">Solutions digitales — Fondée en décembre 2025</p>
+            <p className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground mt-1">
+              <MapPin className="w-3.5 h-3.5" /> Burkina Faso
+            </p>
           </div>
         </div>
 
@@ -47,10 +50,13 @@ export default function ArkanPage() {
               <strong className="text-foreground">Arkan.</strong> est une entreprise technologique fondée en <strong className="text-foreground">décembre 2025</strong> par <strong className="text-foreground">Exaucé Jackson L.</strong> Née d'une vision claire : rendre le numérique accessible, fonctionnel et élégant pour tous.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Spécialisée dans la <strong className="text-foreground">création et le développement de solutions digitales</strong>, Arkan. accompagne ses clients dans la conception et la réalisation de leurs projets numériques — des applications mobiles aux services web en passant par les logiciels desktop et les sites internet.
+              Spécialisée dans la <strong className="text-foreground">création et le développement de solutions digitales</strong>, Arkan. accompagne ses clients dans la conception et la réalisation de leurs projets numériques — des applications mobiles aux logiciels desktop Windows en passant par les applications web et les sites internet.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Chaque solution est pensée sur mesure, avec une attention particulière portée à l'expérience utilisateur, la performance technique et la pérennité des livrables.
+              Au-delà des projets clients, Arkan. conçoit et commercialise ses <strong className="text-foreground">propres produits digitaux</strong>. Focus, l'application que vous utilisez en ce moment, en est l'exemple concret : une solution née de la vision d'Arkan. pour répondre à un besoin réel.
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Basée au <strong className="text-foreground">Burkina Faso</strong>, Arkan. porte l'ambition d'un numérique local de qualité, pensé avec soin et livré avec excellence.
             </p>
           </CardContent>
         </Card>
