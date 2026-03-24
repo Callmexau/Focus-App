@@ -99,7 +99,6 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="font-display font-bold text-foreground">Nous contacter</p>
-                <p className="text-sm text-accent mt-0.5">e***l@gmail.com</p>
                 <p className="text-xs text-muted-foreground mt-1">Cliquez pour envoyer un e-mail</p>
               </div>
             </CardContent>
