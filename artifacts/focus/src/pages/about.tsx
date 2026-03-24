@@ -68,10 +68,15 @@ export default function AboutPage() {
               <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <Shield className="w-5 h-5 text-primary" />
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Propriétaire</p>
                 <p className="font-display font-bold text-lg text-foreground">Arkan.</p>
                 <p className="text-sm text-muted-foreground mt-0.5">Tous droits réservés</p>
+                <Link href="/arkan">
+                  <span className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-primary hover:text-accent transition-colors">
+                    En savoir plus →
+                  </span>
+                </Link>
               </div>
             </CardContent>
           </Card>
