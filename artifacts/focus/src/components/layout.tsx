@@ -10,7 +10,8 @@ import {
   LogOut,
   Sun,
   Moon,
-  UserCircle
+  UserCircle,
+  Info
 } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
 import { useTheme } from "@/contexts/theme-context";
@@ -96,6 +97,22 @@ export function Layout({ children, title, actions }: LayoutProps) {
           <UserCircle className={cn("w-5 h-5 transition-transform", location === "/profil" ? "scale-110" : "group-hover:scale-110")} />
           <span>Mon Profil</span>
           {location === "/profil" && (
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-white rounded-r-full" />
+          )}
+        </Link>
+
+        <Link
+          href="/a-propos"
+          className={cn(
+            "flex items-center space-x-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden",
+            location === "/a-propos"
+              ? "bg-accent text-accent-foreground font-medium shadow-md shadow-accent/20"
+              : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          )}
+        >
+          <Info className={cn("w-5 h-5 transition-transform", location === "/a-propos" ? "scale-110" : "group-hover:scale-110")} />
+          <span>À propos</span>
+          {location === "/a-propos" && (
             <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-white rounded-r-full" />
           )}
         </Link>
