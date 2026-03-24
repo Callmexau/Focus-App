@@ -65,14 +65,14 @@ export default function ReportsPage() {
         
         {/* KPI Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="rounded-2xl border-border shadow-sm bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
+          <Card className="rounded-2xl border-0 shadow-sm bg-sidebar text-sidebar-foreground">
             <CardContent className="p-6">
-              <p className="text-sm font-medium opacity-80 mb-2">Taux de complétion global</p>
+              <p className="text-sm font-medium text-sidebar-foreground/70 mb-2">Taux de complétion global</p>
               <div className="flex items-end space-x-2">
-                <h3 className="text-5xl font-display font-bold">{Math.round(stats.completionRate)}%</h3>
+                <span className="text-5xl font-display font-bold text-sidebar-foreground leading-none">{Math.round(stats.completionRate)}%</span>
               </div>
               <div className="mt-4 h-2 w-full bg-white/20 rounded-full overflow-hidden">
-                <div className="h-full bg-accent" style={{ width: `${stats.completionRate}%` }} />
+                <div className="h-full bg-accent rounded-full transition-all duration-500" style={{ width: `${stats.completionRate}%` }} />
               </div>
             </CardContent>
           </Card>
