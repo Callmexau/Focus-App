@@ -1,6 +1,7 @@
 import { Layout } from "@/components/layout";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckSquare, LayoutGrid, Calendar, BarChart2, Shield, Code2 } from "lucide-react";
+import { Link } from "wouter";
+import { CheckSquare, LayoutGrid, Calendar, BarChart2, Shield, Code2, FileText, Lock } from "lucide-react";
 
 const features = [
   { icon: CheckSquare, label: "Gestion de tâches", desc: "Créez, organisez et suivez vos tâches avec priorités, statuts et progression." },
@@ -87,6 +88,37 @@ export default function AboutPage() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Legal links */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Link href="/confidentialite">
+            <Card className="rounded-2xl border-border shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-pointer group">
+              <CardContent className="p-6 flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                  <Lock className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground">Politique de confidentialité</p>
+                  <p className="text-sm text-muted-foreground mt-0.5">Gestion de vos données personnelles</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/conditions">
+            <Card className="rounded-2xl border-border shadow-sm hover:shadow-md hover:border-accent/30 transition-all duration-200 cursor-pointer group">
+              <CardContent className="p-6 flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/20 transition-colors">
+                  <FileText className="w-5 h-5 text-accent" />
+                </div>
+                <div>
+                  <p className="font-semibold text-foreground">Conditions d'utilisation</p>
+                  <p className="text-sm text-muted-foreground mt-0.5">Règles et engagements d'utilisation</p>
+                </div>
+              </CardContent>
+            </Card>
+          </Link>
         </div>
 
         <p className="text-center text-xs text-muted-foreground pb-4">

@@ -12,6 +12,8 @@ import CalendarPage from "@/pages/calendar";
 import ReportsPage from "@/pages/reports";
 import ProfilePage from "@/pages/profile";
 import AboutPage from "@/pages/about";
+import PrivacyPage from "@/pages/privacy";
+import TermsPage from "@/pages/terms";
 import LoginPage from "@/pages/login";
 
 const queryClient = new QueryClient();
@@ -26,6 +28,8 @@ function Router() {
       <Route path="/rapports" component={ReportsPage} />
       <Route path="/profil" component={ProfilePage} />
       <Route path="/a-propos" component={AboutPage} />
+      <Route path="/confidentialite" component={PrivacyPage} />
+      <Route path="/conditions" component={TermsPage} />
       <Route component={NotFound} />
     </Switch>
   );
