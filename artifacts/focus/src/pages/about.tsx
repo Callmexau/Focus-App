@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { CheckSquare, LayoutGrid, Calendar, BarChart2, Shield, Code2, FileText, Lock } from "lucide-react";
+import { CheckSquare, LayoutGrid, Calendar, BarChart2, Shield, Code2, FileText, Lock, Mail } from "lucide-react";
 
 const features = [
   { icon: CheckSquare, label: "Gestion de tâches", desc: "Créez, organisez et suivez vos tâches avec priorités, statuts et progression." },
@@ -89,6 +89,22 @@ export default function AboutPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Contact */}
+        <a href="mailto:exaucejacksonl@gmail.com">
+          <Card className="rounded-2xl border-border shadow-sm hover:shadow-md hover:border-accent/40 transition-all duration-200 cursor-pointer group">
+            <CardContent className="p-6 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center flex-shrink-0 shadow-md shadow-accent/20 group-hover:scale-105 transition-transform">
+                <Mail className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <p className="font-display font-bold text-foreground">Nous contacter</p>
+                <p className="text-sm text-accent mt-0.5">exaucejacksonl@gmail.com</p>
+                <p className="text-xs text-muted-foreground mt-1">Cliquez pour envoyer un e-mail</p>
+              </div>
+            </CardContent>
+          </Card>
+        </a>
 
         {/* Legal links */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
